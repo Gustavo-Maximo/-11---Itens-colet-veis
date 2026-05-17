@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://qprrtt3ybjea"]
+
+[ext_resource type="PackedScene" uid="uid://ploa17xdp31y" path="res://Atividade 11/player.tscn" id="1_88357"]
+[ext_resource type="PackedScene" uid="uid://dd274rqmvivb7" path="res://Atividade 11/item.tscn" id="2_vh6ol"]
+[ext_resource type="Script" uid="uid://dl0yihrhba6s7" path="res://Atividade 11/hud.gd" id="3_csevv"]
+
+[node name="World" type="Node2D" unique_id=612253941]
+position = Vector2(118, 90)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=213223941]
+clip_contents = true
+custom_minimum_size = Vector2(1280, 648)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -113.0
+offset_top = -85.0
+offset_right = 1167.0
+offset_bottom = 563.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.25987998, 0.73, 0.2263, 1)
+
+[node name="Player" parent="." unique_id=1596680462 instance=ExtResource("1_88357")]
+position = Vector2(514, 258)
+
+[node name="Item" parent="." unique_id=1143576813 instance=ExtResource("2_vh6ol")]
+position = Vector2(429, 63)
+scale = Vector2(0.5, 0.5)
+collision_layer = 2
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=496674280]
+script = ExtResource("3_csevv")
+
+[node name="Contador" type="Label" parent="HUD" unique_id=718963761]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 77.0
+offset_bottom = 43.0
+text = "Itens: 0"
+metadata/_edit_use_anchors_ = true
